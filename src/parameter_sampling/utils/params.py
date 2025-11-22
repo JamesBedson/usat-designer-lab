@@ -1,11 +1,28 @@
-from universal_transcoder.auxiliars.my_coordinates import MyCoordinates
-from usat_designer.processing.launch_usat import parse_coefficients, create_speaker_layout
-from usat_designer.processing.constants import *
+# ==================================================
+# USAT Designer Lab - Parameter Serialization Utils
+# ==================================================
 
+# Miscllaneous imports
 import numpy as np
 import os
 import json
 import xml.etree.ElementTree as ET
+
+# Universal Transcoder imports
+from universal_transcoder.auxiliars.my_coordinates import MyCoordinates
+
+# USAT Designer Common imports
+from usat_designer_common.constants.io import *
+from usat_designer_common.constants.data import *
+from usat_designer_common.common.parse import (
+    parse_coefficients, 
+    create_speaker_layout
+)
+
+# USAT Designer Lab imports
+from parameter_sampling.constants.smpl import *
+
+# ==================================================
 
 def speaker_layout_to_xml(parent: ET.Element, layout_list: list) -> ET.Element:
     

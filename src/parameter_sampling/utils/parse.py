@@ -7,8 +7,18 @@ import xml.etree.ElementTree as ET
 import yaml
 
 # USAT Designer Common imports
-import usat_designer_common.constants.
+from usat_designer_common.constants.io import *
+import usat_designer_common.common.layouts as layouts 
 
+# USAT Designer Lab imports 
+import parameter_sampling.utils.params as params
+from parameter_sampling.constants.smpl import *
+from parameter_sampling.utils.sampling import (
+    get_random_x_lambda, 
+    get_y_i
+)
+
+# =============================================================================
 
 def build_xml_config(usat_state_parameters):
     state_params_xml            = ET.Element(DSN_XML_USAT_STATE_PARAMETERS)
@@ -35,14 +45,15 @@ def build_xml_config(usat_state_parameters):
     output_layout_desc_xml.set(DSN_SMPL_OUTPUT_LAYOUT_DESC, usat_state_parameters[DSN_SMPL_OUTPUT_LAYOUT_DESC])
 
     # SPEAKER LAYOUTS
-    pu.speaker_layout_to_xml(input_speaker_layout_xml, usat_state_parameters.get(DSN_XML_INPUT_SPEAKER_LAYOUT, []))
-    pu.speaker_layout_to_xml(output_speaker_layout_xml, usat_state_parameters.get(DSN_XML_OUTPUT_SPEAKER_LAYOUT, []))
+    params.speaker_layout_to_xml(input_speaker_layout_xml, usat_state_parameters.get(DSN_XML_INPUT_SPEAKER_LAYOUT, []))
+    params.speaker_layout_to_xml(output_speaker_layout_xml, usat_state_parameters.get(DSN_XML_OUTPUT_SPEAKER_LAYOUT, []))
 
     # COEFFICIENTS
     for key, val in usat_state_parameters.get(DSN_XML_COEFFICIENTS, {}).items():
         coefficients_xml.set(key, str(val))
 
     return state_params_xml
+
 
 def parse_from_config(yaml_file):
 
@@ -83,7 +94,7 @@ def parse_from_config(yaml_file):
 
     elif input_data[0] == DSN_XML_SPEAKER_LAYOUT:
         input_layout_desc = input_data[1]
-        input_speaker_layout = sl.SPEAKER_LAYOUTS.get(input_layout_desc)
+        input_speaker_layout = layouts.SPEAKER_LAYOUTS.get(input_layout_desc)
         if input_speaker_layout is None:
             print(f"Warning: input layout '{input_layout_desc}' not found!")
     else:
@@ -94,7 +105,7 @@ def parse_from_config(yaml_file):
 
     elif output_data[0] == DSN_XML_SPEAKER_LAYOUT:
         output_layout_desc      = output_data[1]
-        output_speaker_layout   = sl.SPEAKER_LAYOUTS.get(output_layout_desc)
+        output_speaker_layout   = layouts.SPEAKER_LAYOUTS.get(output_layout_desc)
         
         if output_speaker_layout is None:
             print(f"Warning: output layout '{output_layout_desc}' not found!")

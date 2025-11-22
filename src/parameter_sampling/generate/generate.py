@@ -13,75 +13,15 @@ import argparse
 import warnings
 import secrets
 
-# USAT Designer Common imports
-from usat_designer_common.constants.const_data import *
-from usat_designer_common.constants.const_io import *
-from usat_designer_common.constants.const_optimisation import *
-import usat_designer_common.common.layouts as sl
-import usat_designer_common.utils.directory as dir_utils
-
 # USAT Designer Lab imports
-from parameter_sampling.constants.analysis import *
-from parameter_sampling.constants.dist import *
-from parameter_sampling.constants.smpl import *
-from parameter_sampling.generate.decode import decode_for_random_parameter_generation
 import parameter_sampling.utils.params as pu
-
-# Library code
-
-def get_random_x_lambda(config_section):
-    formats         = config_section.get(DSN_SMPL_FORMAT_CHOICES)
-    selected_format = np.random.choice(formats)
-
-    if selected_format == DSN_XML_AMBISONICS:
-        ambisonics_orders   = config_section.get(DSN_XML_AMBISONICS).get(DSN_SMPL_DISTRIBUTION_ARGS)
-        selected_value      = np.random.choice(ambisonics_orders)
-
-    elif selected_format == DSN_XML_SPEAKER_LAYOUT:
-        layout_names        = config_section.get(DSN_XML_SPEAKER_LAYOUT).get(DSN_SMPL_DISTRIBUTION_ARGS)
-        selected_value      = np.random.choice(layout_names)
-
-    else:
-        raise ValueError(f"Unsupported format: {selected_format}")
-
-    return selected_format, selected_value
-
-
-def get_y_i(distribution: str, args) -> float:
-    distribution = distribution.lower()
-    
-    if distribution == "none":
-        assert(isinstance(args, float) or isinstance(args, int))
-        return args
-    
-    elif distribution == "uniform":
-        low, high = args
-        return np.random.uniform(low, high)
-
-    elif distribution == "normal":
-        mean, std   = args
-        mean        = round(mean, 2)
-        std         = round(std, 2)
-
-        sample = -1
-        while sample < 0:
-            sample = round(np.random.normal(mean, std), 2)
-        return sample
-
-    elif distribution == "lognormal":
-        mean, sigma = args
-        return np.random.lognormal(mean, sigma)
-
-    elif distribution == "beta":
-        a, b = args
-        return np.random.beta(a, b)
-
-    elif distribution == "choice":
-        return np.random.choice(args)
-
-    else:
-        raise ValueError(f"Unsupported distribution: {distribution}")
-    
+import parameter_sampling.utils.directory as dir_utils
+from parameter_sampling.utils.decode import decode_for_random_parameter_generation
+from parameter_sampling.utils.parse import (
+    parse_from_config,
+    build_xml_config
+)
+# ==============================================================
 
 def generate_decoding_data(args):
 
