@@ -48,17 +48,21 @@ pip install -e .
 ## Repository Structure (Overview)
 
 ```
-usat-designer-lab/
-├── external/                  # git submodules
+.
+├── analysis
+│   ├── results
+├── config
+├── docker
+├── external
 │   ├── randspk
-│   ├── usat-designer-common
-│   └── universal_transcoder
-├── src/
-│   └── parameter_sampling/    # core lab code
-├── docker/                    # docker entry points and cloud batch scripts
-├── analysis/                  # notebooks and result files
-├── config/                    # YAML configs
-└── pyproject.toml
+│   └── usat-designer-common
+│       ├── external
+│           └── universal_transcoder
+└── src
+    ├── usat_designer_lab
+        ├── constants
+        ├── generate.py
+        └── utils
 ```
 
 ---
