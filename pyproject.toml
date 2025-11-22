@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "usat-designer-lab"
+version = "0.1.0"
+description = "USAT designer lab tooling for random parameter generation and parameter inference."
+requires-python = ">=3.12"
+authors = [
+  { name = "James Bedson", email = "jamesbedson0@gmail.com" }
+]
+dependencies = [
+    "usat-designer-common @ git+https://github.com/JamesBedson/usat-designer-common.git",
+    "randspk @ git+https://github.com/JamesBedson/randspk.git",
+    "PyYAML>=6.0.3",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

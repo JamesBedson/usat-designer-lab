@@ -1,6 +1,12 @@
 import xml.etree.ElementTree as ET
-from usat_designer.processing.constants import *
-from usat_designer.processing.optimize_usat_designer import optimize_for_usat_designer
+from usat_designer_common.common.optimize import (
+    optimize_for_usat_designer,
+    parse_encoding_settings
+    )
+
+# ===============================================================
+# Parameter Sampling - Decode for Random Parameter Generation
+# ===============================================================
 
 def decode_for_random_parameter_generation(xml_string: str) -> dict:
     usat_state_parameters_xml   = ET.fromstring(xml_string)
