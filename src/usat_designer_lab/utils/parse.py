@@ -11,9 +11,9 @@ from usat_designer_common.constants.io import *
 import usat_designer_common.common.layouts as layouts 
 
 # USAT Designer Lab imports 
-import parameter_sampling.utils.params as params
-from parameter_sampling.constants.smpl import *
-from parameter_sampling.utils.sampling import (
+import usat_designer_lab.utils.params as params
+from usat_designer_lab.constants.smpl import *
+from usat_designer_lab.utils.sampling import (
     get_random_x_lambda, 
     get_y_i
 )

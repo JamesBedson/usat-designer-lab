@@ -6,7 +6,7 @@
 import numpy as np
 
 # USAT Designer Lab imports
-from parameter_sampling.constants.smpl import *
+from usat_designer_lab.constants.smpl import *
 
 # USAT Designer Common import 
 from usat_designer_common.constants.io import *

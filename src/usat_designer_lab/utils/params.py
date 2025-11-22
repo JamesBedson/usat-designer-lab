@@ -20,7 +20,7 @@ from usat_designer_common.common.parse import (
 )
 
 # USAT Designer Lab imports
-from parameter_sampling.constants.smpl import *
+from usat_designer_lab.constants.smpl import *
 
 # ==================================================
 

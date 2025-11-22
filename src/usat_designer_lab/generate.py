@@ -14,10 +14,10 @@ import warnings
 import secrets
 
 # USAT Designer Lab imports
-import parameter_sampling.utils.params as pu
-import parameter_sampling.utils.directory as dir_utils
-from parameter_sampling.utils.decode import decode_for_random_parameter_generation
-from parameter_sampling.utils.parse import (
+import usat_designer_lab.utils.params as pu
+import usat_designer_lab.utils.directory as dir_utils
+from usat_designer_lab.utils.decode import decode_for_random_parameter_generation
+from usat_designer_lab.utils.parse import (
     parse_from_config,
     build_xml_config
 )
