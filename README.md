@@ -79,10 +79,3 @@ Run:
 git submodule update --remote --recursive
 ```
 ---
-
----
-
-## 📄 License
-
-
----
